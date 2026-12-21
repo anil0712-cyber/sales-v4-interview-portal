@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales V4 Interview Assessment Portal</title>
+<style>
+:root{--navy:#142b4a;--blue:#2563eb;--teal:#0f766e;--bg:#f3f6fb;--ink:#1f2937;--muted:#64748b;--line:#dbe3ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#142b4a,#24558a);color:white;padding:26px max(22px,calc((100% - 1180px)/2)}
+header h1{margin:0 0 5px;font-size:26px}header p{margin:0;color:#dbeafe}
+main{max-width:1180px;margin:24px auto;padding:0 18px}.layout{display:grid;grid-template-columns:245px 1fr;gap:18px}
+nav,.panel,.metric{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 12px #17365d0b}
+nav{padding:12px;height:max-content;position:sticky;top:12px}nav button{display:block;width:100%;text-align:left;padding:12px;border:0;background:white;border-radius:9px;color:#334155;font-weight:600;cursor:pointer;margin:2px 0}nav button.active,nav button:hover{background:#eaf2ff;color:#174ea6}
+.content{min-width:0}.panel{padding:22px;margin-bottom:16px}.panel h2{margin:0 0 5px;color:var(--navy);font-size:21px}.sub{color:var(--muted);margin:0 0 18px}
+label{display:block;font-weight:650;font-size:13px;margin:12px 0 5px;color:#334155}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:125px;resize:vertical}button.primary{background:var(--blue);color:white;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer}
+button.secondary{background:#edf2f8;color:#1e3a5f;border:1px solid var(--line);border-radius:8px;padding:9px 13px;font-weight:650;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hidden{display:none!important}.pill{display:inline-block;background:#e8f1ff;color:#1d4ed8;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:700}
+.prompt{background:#f8fafc;border:1px solid var(--line);border-left:4px solid var(--blue);padding:14px;border-radius:8px;margin:12px 0}
+.timer{font-size:28px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}.big{font-size:30px;font-weight:800;color:var(--teal)}
+.metric{padding:16px}.metric small{color:var(--muted)}.metric strong{display:block;font-size:25px;color:var(--navy)}
+.scoreline{display:grid;grid-template-columns:1fr 110px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.scoreline input{max-width:110px}.hint{font-size:12px;color:var(--muted)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.result{background:#effaf6;border:1px solid #b7e4d2;padding:14px;border-radius:10px}
+footer{max-width:1180px;margin:0 auto 30px;padding:0 18px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}nav{position:static;display:grid;grid-template-columns:repeat(2,1fr)}.row,.three{grid-template-columns:1fr}header h1{font-size:22px}}
+</style></head>
+<body>
+<header><h1>Sales V4 Interview Assessment Portal</h1><p>Practical hiring assessment for telecalling, inside sales, field sales, lead generation, BDE and sales leadership roles.</p></header>
+<main><div class="layout">
+<nav>
+<button class="active" data-tab="candidate">1. Candidate Profile</button>
+<button data-tab="typing">2. Typing Speed</button>
+<button data-tab="email">3. Email Writing</button>
+<button data-tab="listening">4. Listening & Understanding</button>
+<button data-tab="fluency">5. Fluency & Conversation</button>
+<button data-tab="motivation">6. Motivation & Attitude</button>
+<button data-tab="summary">7. Final Evaluation</button>
+</nav>
+<div class="content">
+<section id="candidate" class="tab panel">
+<h2>Candidate profile</h2><p class="sub">Enter candidate details before starting the assessment.</p>
+<div class="row">
+<div><label>Candidate name *</label><input id="name" placeholder="Full name"></div>
+<div><label>Phone / Email</label><input id="contact" placeholder="Phone number or email"></div>
+<div><label>Position *</label><select id="role"><option>Telecaller</option><option>Lead Generation Executive</option><option>Inside Sales Executive</option><option>Business Development Executive</option><option>Field Sales Executive</option><option>Account Executive</option><option>Sales Team Leader</option><option>Sales Manager</option><option>Other</option></select></div>
+<div><label>Interviewer</label><input id="interviewer" placeholder="Interviewer name"></div>
+<div><label>Experience</label><select id="experience"><option>Fresher</option><option>Less than 1 year</option><option>1–2 years</option><option>3–5 years</option><option>5+ years</option></select></div>
+<div><label>Assessment date</label><input id="date" type="date"></div>
+</div>
+<div class="actions"><button class="primary" onclick="saveProfile()">Save candidate details</button><span id="profileStatus" class="hint"></span></div>
+</section>
+<section id="typing" class="tab panel hidden">
+<h2>Typing speed & accuracy</h2><p class="sub">Candidate types the passage below. Recommended time: 60 seconds. Score is based on net words per minute and accuracy.</p>
+<div class="prompt" id="typingPrompt">Good sales communication starts with understanding the customer. Ask clear questions, listen carefully, explain the value of your solution, and agree on a practical next step. A professional salesperson follows up on time and keeps every promise made to the customer.</div>
+<div class="row"><div><label>Time remaining</label><div class="timer" id="clock">01:00</div></div><div><label>Typing result</label><div class="big" id="typingResult">Not started</div></div></div>
+<label>Type the passage here</label><textarea id="typingInput" placeholder="Press Start test, then begin typing..." disabled></textarea>
+<div class="actions"><button class="primary" id="startTyping" onclick="startTyping()">Start 60-second test</button><button class="secondary" onclick="finishTyping()">Finish now</button><button class="secondary" onclick="resetTyping()">Reset</button></div>
+<p class="hint">Suggested guide (English): 0–19 WPM = needs improvement; 20–29 = basic; 30–39 = good; 40+ = strong. Consider role requirements and language familiarity.</p>
+</section>
+<section id="email" class="tab panel">
+<h2>Professional email writing</h2><p class="sub">Evaluate clarity, grammar, tone, structure and call-to-action. Suggested time: 10 minutes.</p>
+<div class="prompt"><b>Task:</b> A business owner has spoken with you about digital marketing services. Write a follow-up email thanking them for their time, summarising the discussion, and requesting a suitable time for a meeting. Keep it professional and concise.</div>
+<div class="row"><div><label>Time allowed (minutes)</label><input id="emailMinutes" type="number" min="1" value="10"></div><div><label>Word count</label><div class="big" id="wordCount">0 words</div></div></div>
+<label>Candidate email response</label><textarea id="emailText" placeholder="Subject: Follow-up on our discussion&#10;&#10;Dear ..."></textarea>
+<div class="actions"><button class="secondary" onclick="countWords()">Update word count</button></div>
+<div class="scoreline"><span>Grammar & spelling (0–5)</span><input type="number" min="0" max="5" id="emailGrammar" value="0"></div>
+<div class="scoreline"><span>Clarity & structure (0–5)</span><input type="number" min="0" max="5" id="emailClarity" value="0"></div>
+<div class="scoreline"><span>Professional tone (0–5)</span><input type="number" min="0" max="5" id="emailTone" value="0"></div>
+<div class="scoreline"><span>Purpose & call-to-action (0–5)</span><input type="number" min="0" max="5" id="emailCTA" value="0"></div>
+<p class="hint">Interviewer awards each criterion from 0 (not demonstrated) to 5 (excellent). Maximum 20 points.</p>
+</section>
+<section id="listening" class="tab panel hidden">
+<h2>Listening & understanding</h2><p class="sub">Interviewer reads the scenario aloud once at a natural pace. Candidate should listen without taking notes, then answer the questions.</p>
+<div class="prompt"><b>Read-aloud scenario for interviewer:</b><br>“We run a growing home-improvement business. Most of our customers come through referrals, but we want more consistent enquiries. We have a website, but it is not generating many calls. We can consider paid advertising, but we need to understand the likely monthly cost before deciding. Please send a short overview and call me next Wednesday afternoon. I am the owner, and my business partner will join the next discussion.”</div>
+<div class="actions"><button class="secondary" onclick="speakScenario()">Play text-to-speech (if supported)</button></div>
+<label>Question 1: What is the main business problem?</label><textarea id="listen1" placeholder="Candidate answer..."></textarea>
+<label>Question 2: What budget concern or condition did the prospect mention?</label><textarea id="listen2" placeholder="Candidate answer..."></textarea>
+<label>Question 3: Who will be involved in the next discussion?</label><textarea id="listen3" placeholder="Candidate answer..."></textarea>
+<label>Question 4: What follow-up action and timing were agreed?</label><textarea id="listen4" placeholder="Candidate answer..."></textarea>
+<div class="scoreline"><span>Accurately captures key information (0–5)</span><input id="listenAccuracy" type="number" min="0" max="5" value="0"></div>
+<div class="scoreline"><span>Does not interrupt; confirms understanding (0–5)</span><input id="listenBehaviour" type="number" min="0" max="5" value="0"></div>
+<div class="hint">Expected points: low website enquiries; wants cost clarity before paid ads; owner and business partner; send overview and call next Wednesday afternoon.</div>
+</section>
+<section id="fluency" class="tab panel hidden">
+<h2>Fluency & conversation power</h2><p class="sub">Use a 3–5 minute roleplay. Interviewer acts as a potential customer. Assess natural communication, confidence and customer-focused conversation.</p>
+<div class="prompt"><b>Roleplay:</b> “I already have an agency. Why should I consider speaking with you?” Candidate should respond, ask relevant discovery questions, explain value without criticising competitors, and try to secure a next step.</div>
+<label>Interviewer observations / candidate response notes</label><textarea id="fluencyNotes" placeholder="Record examples of the candidate's communication..."></textarea>
+<div class="scoreline"><span>Fluency & sentence formation (0–5)</span><input id="fluencyFlow" type="number" min="0" max="5" value="0"></div>
+<div class="scoreline"><span>Confidence, tone & clarity (0–5)</span><input id="fluencyConfidence" type="number" min="0" max="5" value="0"></div>
+<div class="scoreline"><span>Asks relevant discovery questions (0–5)</span><input id="fluencyQuestions" type="number" min="0" max="5" value="0"></div>
+<div class="scoreline"><span>Handles objections professionally (0–5)</span><input id="fluencyObjection" type="number" min="0" max="5" value="0"></div>
+<div class="scoreline"><span>Persuasion & next-step closing (0–5)</span><input id="fluencyClose" type="number" min="0" max="5" value="0"></div>
+</section>
+<section id="motivation" class="tab panel hidden">
+<h2>Motivation, attitude & coachability</h2><p class="sub">Ask the questions and score evidence in the candidate's answers. Avoid scoring based on personality stereotypes.</p>
+<div class="prompt"><b>Ask the candidate:</b><br>1. Why do you want to build a career in sales?<br>2. Tell me about a time you faced rejection or a difficult target. What did you do?<br>3. How would you plan your day if you had to make 60–80 quality calls?<br>4. What sales skill are you currently trying to improve?<br>5. What would motivate you to stay and perform in this role?</div>
+<label>Candidate's key answers / evidence</label><textarea id="motivationNotes" placeholder="Write examples that support the scores..."></textarea>
+<div class="scoreline"><span>Role motivation & career interest (0–5)</span><input id="motivationDrive" type="number" min="0" max="5" value="0"></div>
+<div class="scoreline"><span>Resilience after rejection (0–5)</span><input id="motivationResilience" type="number" min="0" max="5" value="0"></div>
+<div class="scoreline"><span>Ownership & work discipline (0–5)</span><input id="motivationOwnership" type="number" min="0" max="5" value="0"></div>
+<div class="scoreline"><span>Learning attitude & coachability (0–5)</span><input id="motivationLearning" type="number" min="0" max="5" value="0"></div>
+<div class="scoreline"><span>Goal orientation & consistency (0–5)</span><input type="number" id="motivationGoals" min="0" max="5" value="0"></div>
+</section>
+<section id="summary" class="tab panel hidden">
+<h2>Final evaluation</h2><p class="sub">Scores are converted to a 100-point overall result. Interviewer should review evidence and role fit before making a decision.</p>
+<div class="three">
+<div class="metric"><small>Typing</small><strong id="sumTyping">0 / 10</strong></div>
+<div class="metric"><small>Email writing</small><strong id="sumEmail">0 / 20</strong></div>
+<div class="metric"><small>Listening</small><strong id="sumListening">0 / 10</strong></div>
+<div class="metric"><small>Conversation</small><strong id="sumFluency">0 / 25</strong></div>
+<div class="metric"><small>Motivation</small><strong id="sumMotivation">0 / 25</strong></div>
+<div class="metric"><small>Overall score</small><strong id="sumTotal">0 / 90</strong></div>
+</div>
+<label>Final recommendation</label><select id="recommendation"><option>Pending</option><option>Strongly Recommend</option><option>Recommend</option><option>Hold for Further Review</option><option>Not Recommended</option></select>
+<label>Role-specific comments / training needs</label><textarea id="finalNotes" placeholder="Strengths, concerns, training needs and suggested next step..."></textarea>
+<div class="result" id="resultBox">Complete the assessment sections and select “Calculate final score”.</div>
+<div class="actions"><button class="primary" onclick="calculate()">Calculate final score</button><button class="secondary" onclick="downloadReport()">Download candidate report (CSV)</button><button class="secondary" onclick="window.print()">Print assessment</button></div>
+</section>
+</div></div></main>
+<footer>Sales V4 assessment template. Scores support structured evaluation and should be combined with job-related evidence, references and interviewer judgement. Candidate data stays in this browser unless you export it.</footer>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.tab').forEach(s=>s.classList.add('hidden'));$(b.dataset.tab).classList.remove('hidden');}));
+$('date').value=new Date().toISOString().slice(0,10);
+function saveProfile(){if(!$('name').value.trim()){alert('Please enter candidate name.');return;}$('profileStatus').textContent='Candidate details entered. Remember to download the report after assessment.';}
+let timer=null,remaining=60,startedAt=0,typingWpm=0,typingAccuracy=0;
+function startTyping(){if(timer)return;$('typingInput').disabled=false;$('typingInput').value='';$('typingInput').focus();remaining=60;startedAt=Date.now();$('startTyping').disabled=true;updateClock();timer=setInterval(()=>{remaining--;updateClock();if(remaining<=0)finishTyping();},1000);}
+function updateClock(){$('clock').textContent='00:'+String(remaining).padStart(2,'0');}
+function finishTyping(){if(!timer && remaining===60)return;clearInterval(timer);timer=null;$('startTyping').disabled=false;$('typingInput').disabled=true;let typed=$('typingInput').value.trim(),target=$('typingPrompt').textContent.trim();let words=typed?typed.split(/\s+/).length:0;let elapsed=Math.max(1,(Date.now()-startedAt)/60000);typingWpm=Math.round(words/elapsed);let a=typed.split(/\s+/),b=target.split(/\s+/),correct=0;for(let i=0;i<Math.min(a.length,b.length);i++)if(a[i]===b[i])correct++;typingAccuracy=a.length?Math.round(correct/a.length*100):0;$('typingResult').textContent=typingWpm+' WPM · '+typingAccuracy+'% accuracy';}
+function resetTyping(){clearInterval(timer);timer=null;remaining=60;typingWpm=0;typingAccuracy=0;$('typingInput').value='';$('typingInput').disabled=true;$('startTyping').disabled=false;$('clock').textContent='01:00';$('typingResult').textContent='Not started';}
+function countWords(){let n=$('emailText').value.trim().split(/\s+/).filter(Boolean).length;$('wordCount').textContent=n+' words';}
+$('emailText').addEventListener('input',countWords);
+function speakScenario(){let text=document.querySelector('#listening .prompt').innerText.replace('Read-aloud scenario for interviewer:','');if('speechSynthesis' in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.rate=.92;speechSynthesis.speak(u);}else alert('Text-to-speech is not supported in this browser. Interviewer can read the scenario aloud.');}
+function val(id){let n=Number($(id).value);return Math.max(0,Math.min(5,n||0));}
+function calculate(){
+ let typing=Math.min(10,Math.round((typingWpm/40)*7 + (typingAccuracy/100)*3));
+ let email=val('emailGrammar')+val('emailClarity')+val('emailTone')+val('emailCTA');
+ let listening=val('listenAccuracy')+val('listenBehaviour');
+ let fluency=val('fluencyFlow')+val('fluencyConfidence')+val('fluencyQuestions')+val('fluencyObjection')+val('fluencyClose');
+ let motivation=val('motivationDrive')+val('motivationResilience')+val('motivationOwnership')+val('motivationLearning')+val('motivationGoals');
+ let total=typing+email+listening+fluency+motivation;
+ $('sumTyping').textContent=typing+' / 10';$('sumEmail').textContent=email+' / 20';$('sumListening').textContent=listening+' / 10';$('sumFluency').textContent=fluency+' / 25';$('sumMotivation').textContent=motivation+' / 25';$('sumTotal').textContent=total+' / 90';
+ let band=total>=75?'Strong assessment':total>=60?'Promising — review role fit':total>=45?'Further assessment recommended':'Significant gaps identified';
+ $('resultBox').innerHTML='<b>'+band+'</b><br>Overall: '+total+' / 90 ('+Math.round(total/90*100)+'%). Recommendation: '+$('recommendation').value+'.';
+ window.assessment={typing,email,listening,fluency,motivation,total,band};
+}
+function downloadReport(){
+ calculate();let rows=[['Field','Response'],['Candidate',$('name').value],['Contact',$('contact').value],['Role',$('role').value],['Interviewer',$('interviewer').value],['Experience',$('experience').value],['Date',$('date').value],['Typing WPM',typingWpm],['Typing accuracy',typingAccuracy+'%'],['Email writing score',window.assessment.email+'/20'],['Listening score',window.assessment.listening+'/10'],['Conversation score',window.assessment.fluency+'/25'],['Motivation score',window.assessment.motivation+'/25'],['Overall score',window.assessment.total+'/90'],['Assessment result',window.assessment.band],['Recommendation',$('recommendation').value],['Email response',$('emailText').value],['Listening Q1',$('listen1').value],['Listening Q2',$('listen2').value],['Listening Q3',$('listen3').value],['Listening Q4',$('listen4').value],['Conversation notes',$('fluencyNotes').value],['Motivation notes',$('motivationNotes').value],['Final notes',$('finalNotes').value]];
+let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=($('name').value||'candidate').replace(/[^a-z0-9-_]/gi,'_')+'_Sales_V4_Assessment.csv';a.click();URL.revokeObjectURL(url);
+}
+</script></body></html>
